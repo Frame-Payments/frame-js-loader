@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a bug in the @framepayments/frame-js loader or TypeScript definitions
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue tracker is for bugs in the `@framepayments/frame-js` loading wrapper and TypeScript types.
+        For general Frame integration or API questions, see https://docs.framepayments.com.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and the expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "@framepayments/frame-js version"
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Minimal code snippet or bundler/TypeScript config that reproduces the issue.
+    validations:
+      required: true

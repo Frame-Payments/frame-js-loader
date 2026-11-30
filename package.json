@@ -1,0 +1,85 @@
+{
+  "name": "@framepayments/frame-js",
+  "version": "1.0.0",
+  "description": "Loading wrapper and TypeScript types for Frame.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Frame-Payments/frame-js-loader.git"
+  },
+  "homepage": "https://docs.framepayments.com",
+  "bugs": {
+    "url": "https://github.com/Frame-Payments/frame-js-loader/issues"
+  },
+  "license": "MIT",
+  "author": "Frame Payments, Inc.",
+  "type": "module",
+  "sideEffects": [
+    "./dist/index.mjs",
+    "./dist/index.cjs"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./pure": {
+      "import": {
+        "types": "./dist/pure.d.mts",
+        "default": "./dist/pure.mjs"
+      },
+      "require": {
+        "types": "./dist/pure.d.cts",
+        "default": "./dist/pure.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "pure",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "rm -rf dist pure",
+    "build": "npm run clean && node scripts/build.mjs",
+    "lint": "biome check src/ scripts/ tests/",
+    "lint:fix": "biome check --write src/ scripts/ tests/",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:types": "tsc -p tests/types/tsconfig.json --noEmit",
+    "test:package-types": "attw --pack .",
+    "test": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:types && npm run test:package-types",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "Frame",
+    "Frame.js",
+    "Frame Payments",
+    "payments",
+    "checkout",
+    "sdk"
+  ],
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@biomejs/biome": "2.4.15",
+    "@types/node": "22.15.21",
+    "esbuild": "0.25.5",
+    "happy-dom": "20.0.2",
+    "typescript": "5.7.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4"
+  }
+}
