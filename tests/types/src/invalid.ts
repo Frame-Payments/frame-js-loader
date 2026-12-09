@@ -1,4 +1,4 @@
-import { loadFrame } from "../../../dist/index.mjs";
+import { type CardOptions, loadFrame } from "../../../dist/index.mjs";
 import { loadFrame as loadFramePure } from "../../../dist/pure.mjs";
 
 async function invalidUsage(): Promise<void> {
@@ -23,6 +23,10 @@ async function invalidUsage(): Promise<void> {
 
   // @ts-expect-error unknown element type
   await frame.createElement("notAnElement");
+
+  // @ts-expect-error unknown billing fields variant
+  const badBilling: CardOptions = { billing: { fields: "zip" } };
+  void badBilling;
 
   // @ts-expect-error unknown card theme preset
   frame.cardTheme("invalidTheme");
