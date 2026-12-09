@@ -5,3 +5,4 @@ pure/
 *.tgz
 .DS_Store
 coverage/
+upstream/conformance.generated.ts

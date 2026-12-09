@@ -31,6 +31,12 @@ async function validUsage(): Promise<void> {
   });
   await card.mount("#card");
 
+  const postalCard = await frame.createElement("card", { billing: { fields: "postal_code" } });
+  postalCard.on("change", (payload) => {
+    void payload.billingAddress?.postal_code;
+    void payload.isBillingComplete;
+  });
+
   const payment: PaymentCompletion = await frame.confirmCardPayment("ci_secret");
   if (payment.hasError) {
     console.error(payment.error?.message);

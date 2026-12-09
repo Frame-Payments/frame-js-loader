@@ -61,7 +61,8 @@
     "test:unit": "vitest run",
     "test:types": "tsc -p tests/types/tsconfig.json --noEmit",
     "test:package-types": "attw --pack .",
-    "test": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:types && npm run test:package-types",
+    "test:upstream": "node scripts/check-upstream-types.mjs",
+    "test": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:types && npm run test:upstream && npm run test:package-types",
     "prepublishOnly": "npm test"
   },
   "keywords": [

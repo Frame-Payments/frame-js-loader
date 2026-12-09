@@ -70,8 +70,19 @@ export interface CardExpiry {
  * `frame.createElement('card', options)`.
  */
 export interface CardOptions {
-  /** When `true`, renders a billing address form below the card iframe. */
-  billing?: boolean;
+  /**
+   * Renders a billing address form below the card iframe. `true` collects the
+   * full address. Pass `{ fields: 'postal_code' }` to collect only country and
+   * postal code.
+   *
+   * @example
+   * ```ts
+   * const card = await frame.createElement('card', {
+   *   billing: { fields: 'postal_code' },
+   * });
+   * ```
+   */
+  billing?: boolean | BillingOptions;
   /** When set, renders an identity-fields section above the card iframe. */
   identityFields?: IdentityFieldsOptions;
 
@@ -156,6 +167,23 @@ export interface CardOptions {
 }
 
 /**
+ * Which billing address fields the card element collects.
+ *
+ * - `'full'`: street address, city, state or province, country and postal
+ *   code, with address search.
+ * - `'postal_code'`: country and postal code only.
+ */
+export type BillingFields = "full" | "postal_code";
+
+/**
+ * Object form of the {@link CardOptions.billing} card option.
+ */
+export interface BillingOptions {
+  /** Which billing address fields to collect. Defaults to `'full'`. */
+  fields?: BillingFields;
+}
+
+/**
  * Object form of the {@link CardOptions.savePaymentMethod} card option, used to
  * configure the "save this payment method" toggle's initial state and label.
  */
@@ -211,9 +239,13 @@ export interface CardPayload {
     /** Validation message for the expiry field, if any. */
     expiry?: string;
   }>;
-  /** Captured billing address — present when the card element has `billing: true`. */
+  /**
+   * Captured billing address — present when the card element has `billing`
+   * set. With `billing: { fields: 'postal_code' }` it holds only `country` and
+   * `postal_code`.
+   */
   billingAddress?: Partial<BillingAddress>;
-  /** `true` when the billing address section is fully filled out. */
+  /** `true` when every billing field the element collects is filled out. */
   isBillingComplete?: boolean;
   /** Captured identity values — present when `identityFields` is set. */
   individual?: Individual;
@@ -678,7 +710,7 @@ export interface Individual {
 
 /**
  * Captured billing address, delivered on {@link CardPayload.billingAddress}
- * when `billing: true`.
+ * when `billing` is set.
  */
 export interface BillingAddress {
   /** Postal or ZIP code. */
